@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Mango Tap — Rahul</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- Instruction bubble -->
+    <div id="instruction" class="instruction" role="status" aria-live="polite">
+      Tap the mango
+    </div>
+
+    <div class="scene" role="button" aria-label="Interactive mango">
+      <!-- improved mango SVG -->
+      <svg id="mangoSVG" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ffd36b"/>
+            <stop offset="45%" stop-color="#ffb34a"/>
+            <stop offset="100%" stop-color="#ff9345"/>
+          </linearGradient>
+
+          <linearGradient id="skinGrad" x1="0" x2="1">
+            <stop offset="0%" stop-color="#ffeb9b" stop-opacity="0.95"/>
+            <stop offset="60%" stop-color="#ff9f43" stop-opacity="0.95"/>
+          </linearGradient>
+
+          <radialGradient id="gloss" cx="35%" cy="25%" r="60%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+            <stop offset="60%" stop-color="#fff" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+
+        </defs>
+
+        <ellipse cx="300" cy="520" rx="180" ry="34" fill="#000" opacity="0.16"/>
+
+        <g id="whole" style="transform-origin:300px 300px;">
+          <path id="body" d="M380 110
+                            C490 130 520 240 470 340
+                            C420 440 320 500 240 460
+                            C160 420 100 300 170 200
+                            C190 160 260 100 380 110 Z"
+                fill="url(#bodyGrad)"/>
+          <path d="M380 110
+                   C460 130 490 220 460 300
+                   C440 360 380 400 320 390
+                   C260 380 220 340 200 300
+                   C190 260 210 170 320 140
+                   C340 135 360 115 380 110 Z"
+                fill="url(#skinGrad)" opacity="0.85"/>
+          <path d="M245 155
+                   C255 120 300 110 340 120
+                   C365 126 360 170 320 195
+                   C295 210 260 200 245 155 Z"
+                fill="url(#gloss)" opacity="0.95" />
+          <g id="leaf" transform="translate(380,110) rotate(-20)">
+            <path d="M0 0 C55 -20 85 10 50 40 C20 60 -15 35 0 0 Z" fill="#2f8b34"/>
+            <path d="M8 6 C35 -2 55 8 36 28" stroke="#1f5f22" stroke-width="2.2" fill="none" opacity="0.6"/>
+          </g>
+        </g>
+
+        <g id="peel" opacity="0">
+          <path d="M300 120 C360 120 420 170 420 220 C430 280 380 320 330 340 C320 345 300 345 280 330 C250 310 220 230 260 170 C270 150 285 130 300 120 Z"
+                fill="#fff5cf" stroke="#ffd28a" stroke-width="3"/>
+        </g>
+
+        <g id="halves" opacity="0">
+          <path id="leftHalf" d="M300 260 C250 230 210 200 180 160 C150 120 160 200 200 260 C230 300 270 310 300 260 Z" fill="url(#bodyGrad)"/>
+          <path id="rightHalf" d="M300 260 C350 230 390 200 420 160 C450 120 440 200 400 260 C370 300 330 310 300 260 Z" fill="url(#bodyGrad)"/>
+        </g>
+
+        <g id="quarters" opacity="0">
+          <g id="q1"><path d="M300 240 C270 220 240 200 220 170 C200 140 220 180 240 210 Z" fill="#ffd07a"/></g>
+          <g id="q2"><path d="M300 240 C330 220 360 200 380 170 C400 140 380 180 360 210 Z" fill="#ffbf66"/></g>
+          <g id="q3"><path d="M300 320 C270 340 240 360 220 390 C200 420 220 380 240 350 Z" fill="#ffd889"/></g>
+          <g id="q4"><path d="M300 320 C330 340 360 360 380 390 C400 420 380 380 360 350 Z" fill="#ffc36a"/></g>
+        </g>
+
+        <g id="seed" opacity="0" transform="translate(0,0)">
+          <ellipse cx="300" cy="295" rx="56" ry="92" fill="#7b4b2a" />
+          <ellipse cx="300" cy="280" rx="30" ry="50" fill="#b07a48" opacity="0.12"/>
+        </g>
+      </svg>
+    </div>
+
+    <button id="restart" class="ghost" aria-label="Restart">Restart</button>
+
+    <div id="quote" class="quote" aria-hidden="true">
+      <p>World is filled with kind people,<br>if you can't find one, be one!<br>— Rahul.</p>
+    </div>
+
+    <div class="hint">Tap / Click the mango</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
